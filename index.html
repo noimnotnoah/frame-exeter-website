@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frame, Exeter</title>
+<meta name="description" content="Frame, Exeter. Bespoke picture framing on Cowick Street, specialising in tapestry, cross stitch, canvas, medals and sports memorabilia, over 20 years experience.">
+<style>
+  :root{
+    --putty:#e4ddd0; --putty-deep:#f2ede3;
+    --ink:#2b2620; --ink-dim:#6b6255;
+    --ochre:#a67a2e; --line:rgba(43,38,32,0.22);
+    --card:#faf7f0;
+    --shadow:0 20px 44px -26px rgba(43,38,32,0.28);
+    --display:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --sans:"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:"Courier New",Courier,monospace;
+  }
+  :root[data-theme="dark"]{
+    --putty:#211d18; --putty-deep:#17140f;
+    --ink:#ece6d8; --ink-dim:#a89c86;
+    --ochre:#d1a04e; --line:rgba(236,230,216,0.16);
+    --card:#2b2620;
+    --shadow:0 20px 44px -22px rgba(0,0,0,0.55);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --putty:#211d18; --putty-deep:#17140f;
+      --ink:#ece6d8; --ink-dim:#a89c86;
+      --ochre:#d1a04e; --line:rgba(236,230,216,0.16);
+      --card:#2b2620;
+      --shadow:0 20px 44px -22px rgba(0,0,0,0.55);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
+  body{ margin:0; background:var(--putty); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.65; }
+  a{ color:inherit; }
+  .frame{ border:1px solid var(--line); }
+  .frame-mat{ padding:10px; }
+  .wrap{ max-width:900px; margin:0 auto; padding:0 32px; }
+
+  header{ position:sticky; top:0; z-index:40; background:var(--putty); border-bottom:1px solid var(--line); }
+  .nav-row{ display:flex; align-items:center; justify-content:space-between; padding:22px 32px; max-width:900px; margin:0 auto; }
+  .brand{ text-decoration:none; display:flex; flex-direction:column; gap:2px; }
+  .brand-name{ font-family:var(--display); font-size:21px; letter-spacing:.02em; }
+  .brand-tag{ font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ochre); }
+  nav.links{ display:flex; gap:26px; font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
+  nav.links a{ text-decoration:none; color:var(--ink-dim); }
+  nav.links a:hover{ color:var(--ochre); }
+  @media (max-width:640px){ nav.links{ display:none; } }
+
+  .hero{ padding:80px 0 60px; }
+  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--ochre); margin:0 0 18px; }
+  h1{ font-family:var(--display); font-size:clamp(34px,5.6vw,54px); line-height:1.12; margin:0 0 22px; max-width:14ch; font-weight:400; }
+  .lede{ font-size:19px; color:var(--ink-dim); max-width:52ch; margin:0 0 34px; }
+  .cta-row{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{ display:inline-block; padding:14px 26px; text-decoration:none; font-size:13px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; }
+  .btn-primary{ background:var(--ochre); color:var(--putty-deep); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--ink); }
+
+  section{ padding:56px 0; border-top:1px solid var(--line); }
+  h2{ font-family:var(--display); font-size:27px; margin:0 0 30px; font-weight:400; }
+  .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:720px){ .grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:480px){ .grid{ grid-template-columns:1fr; } }
+  .swatch{ background:var(--card); padding:22px 20px; text-align:center; box-shadow:var(--shadow); }
+  .swatch .corner{ width:100%; aspect-ratio:1; border:2px solid var(--ochre); margin-bottom:14px; display:flex; align-items:center; justify-content:center; position:relative; }
+  .swatch .corner::before, .swatch .corner::after{ content:""; position:absolute; width:14px; height:14px; border:1px solid var(--line); }
+  .swatch .corner::before{ top:-7px; left:-7px; border-right:none; border-bottom:none; }
+  .swatch .corner::after{ bottom:-7px; right:-7px; border-left:none; border-top:none; }
+  .swatch h3{ font-family:var(--display); font-size:16px; margin:0; font-weight:400; }
+
+  .placeholder-shot{ aspect-ratio:16/9; border:1px dashed var(--line); display:flex; align-items:center; justify-content:center; color:var(--ink-dim); font-size:13px; letter-spacing:.06em; text-transform:uppercase; font-family:var(--mono); margin-bottom:30px; }
+
+  .info-list{ list-style:none; padding:0; margin:0; display:grid; gap:14px; }
+  .info-list li{ display:flex; gap:14px; font-size:15px; }
+  .info-list b{ min-width:110px; color:var(--ochre); font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; padding-top:2px; }
+
+  footer{ padding:44px 0 60px; border-top:1px solid var(--line); color:var(--ink-dim); font-size:13px; }
+  footer a{ color:var(--ochre); text-decoration:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-row">
+    <a class="brand" href="#top">
+      <span class="brand-name">Frame, Exeter</span>
+      <span class="brand-tag">Bespoke picture framing</span>
+    </a>
+    <nav class="links">
+      <a href="#work">What we frame</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" id="top">
+      <p class="eyebrow">Cowick Street, Exeter</p>
+      <h1>Framing that gives your piece its proper mount.</h1>
+      <p class="lede">Over 20 years of bespoke picture framing on Cowick Street, from tapestry and cross stitch to canvases, medals and sporting memorabilia.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:frameexeter@gmail.com">Enquire</a>
+        <a class="btn btn-ghost" href="#visit">Find us</a>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>What we frame</h2>
+      <div class="grid">
+        <div class="swatch"><div class="corner"></div><h3>Tapestry &amp; cross stitch</h3></div>
+        <div class="swatch"><div class="corner"></div><h3>Canvas &amp; prints</h3></div>
+        <div class="swatch"><div class="corner"></div><h3>Medals &amp; engravings</h3></div>
+        <div class="swatch"><div class="corner"></div><h3>Shirts &amp; memorabilia</h3></div>
+        <div class="swatch"><div class="corner"></div><h3>Photographs</h3></div>
+        <div class="swatch"><div class="corner"></div><h3>Bespoke mounts</h3></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About the workshop</h2>
+      <div class="placeholder-shot">Workshop photos coming soon</div>
+      <p class="lede" style="margin-bottom:0;">Frame has been framing pieces for Exeter customers for over two decades from its Cowick Street workshop, offering a wide range of frames and mounts with advice on the best finish for your piece.</p>
+    </section>
+
+    <section id="visit">
+      <h2>Visit</h2>
+      <ul class="info-list">
+        <li><b>Address</b> 178 Cowick Street, Exeter</li>
+        <li><b>Phone</b> 01392 757810</li>
+        <li><b>Email</b> frameexeter@gmail.com</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; Frame, Exeter. Site built by <a href="https://github.com/noimnotnoah" target="_blank" rel="noopener">Noah Tolly</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
